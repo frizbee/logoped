@@ -1,24 +1,10 @@
 # README
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
 
-Things you may want to cover:
+production:
 
-* Ruby version
+RAILS_MASTER_KEY=... docker compose up --build
 
-* System dependencies
+Dev:
 
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+docker compose -f docker-compose.dev.yml up --build

@@ -38,10 +38,11 @@ RUN apt-get update -qq && \
 ENV BUN_INSTALL=/usr/local/bun
 ENV PATH=/usr/local/bun/bin:$PATH
 ARG BUN_VERSION=1.0.1
-RUN curl -fsSL https://bun.sh/install | bash -s -- "bun-v${BUN_VERSION}"
+RUN curl -fsSL https://bun.sh/install | bash -s -- "bun-v${BUN_VERSION}" && ln -sf /root/.bun/bin/bun /usr/local/bun/bin/bun || true
 
 # Install application gems
-COPY vendor/* ./vendor/
+# COPY vendor/* ./vendor/
+COPY vendor/ ./vendor/
 COPY Gemfile Gemfile.lock ./
 
 RUN bundle install && \

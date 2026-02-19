@@ -1,0 +1,27 @@
+FROM ruby:4.0.1
+
+WORKDIR /rails
+
+# System deps for gems + pg + building native extensions
+RUN apt-get update -qq && apt-get install -y \
+  build-essential git libpq-dev curl \
+  && rm -rf /var/lib/apt/lists/*
+
+# Install bun
+RUN curl -fsSL https://bun.sh/install | bash
+ENV PATH="/root/.bun/bin:${PATH}"
+
+# Gems first (cache)
+COPY Gemfile Gemfile.lock ./
+RUN bundle install
+
+# JS deps (cache)
+COPY package.json bun.lockb* ./
+RUN bun install
+
+# App code will be mounted in compose, but copy keeps image usable
+COPY . .
+
+EXPOSE 3000
+CMD ["bin/dev"]
+
